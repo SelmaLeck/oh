@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Main Spielseite</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #rundeAnzeige {
+      margin: 20px 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    #videoContainer {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    iframe {
+      width: 640px;
+      height: 360px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    }
+    #controls {
+      margin-bottom: 30px;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      background: #ff5722;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e64a19;
+    }
+  </style>
+</head>
+<body>
+  <h1>Spielübersicht</h1>
+  <div id="rundeAnzeige">Lade Runde...</div>
+
+  <div id="videoContainer">
+    <iframe id="videoFrame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+  </div>
+
+  <div id="controls">
+    <button onclick="naechsteRunde()">Nächste Runde ➡️</button>
+  </div>
+
+  <script>
+    // Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDnPjmYBNxwE6QWsJyi5QF-Ij1_-CYEdvQ",
+      authDomain: "reposts-fa498.firebaseapp.com",
+      databaseURL: "https://reposts-fa498-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "reposts-fa498",
+      storageBucket: "reposts-fa498.appspot.com",
+      messagingSenderId: "267708297124",
+      appId: "1:267708297124:web:207af9bde63c82f1ab1b31"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let aktuelleRunde = 1;
+
+    // Runde automatisch laden
+    db.ref("/aktuellerStatus/runde").on("value", (snapshot) => {
+      if (snapshot.exists()) {
+        aktuelleRunde = snapshot.val();
+        document.getElementById("rundeAnzeige").textContent = "Aktuelle Runde: " + aktuelleRunde;
+      }
+    });
+
+    // Funktion nächste Runde (mit Loop von 1–20)
+    function naechsteRunde() {
+      db.ref("/aktuellerStatus/runde").once("value").then(snapshot => {
+        if (snapshot.exists()) {
+          const aktuelleRunde = snapshot.val();
+          const naechsteRunde = (aktuelleRunde % 20) + 1; // 1 → 20 → 1
+          db.ref("/aktuellerStatus/runde").set(naechsteRunde);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Main Spielseite</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1f1c2c, #928dab);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #rundeAnzeige {
+      margin: 20px 0;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    #videoContainer {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    iframe {
+      width: 640px;
+      height: 360px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+    }
+    #controls {
+      margin-bottom: 30px;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      background: #ff5722;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e64a19;
+    }
+  </style>
+</head>
+<body>
+  <h1>Spielübersicht</h1>
+  <div id="rundeAnzeige">Lade Runde...</div>
+
+  <div id="videoContainer">
+    <iframe id="videoFrame" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+  </div>
+
+  <div id="controls">
+    <button onclick="naechsteRunde()">Nächste Runde ➡️</button>
+  </div>
+
+  <script>
+    // Firebase Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDnPjmYBNxwE6QWsJyi5QF-Ij1_-CYEdvQ",
+      authDomain: "reposts-fa498.firebaseapp.com",
+      databaseURL: "https://reposts-fa498-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "reposts-fa498",
+      storageBucket: "reposts-fa498.appspot.com",
+      messagingSenderId: "267708297124",
+      appId: "1:267708297124:web:207af9bde63c82f1ab1b31"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    let aktuelleRunde = 1;
+
+    // Runde automatisch laden
+    db.ref("/aktuellerStatus/runde").on("value", (snapshot) => {
+      if (snapshot.exists()) {
+        aktuelleRunde = snapshot.val();
+        document.getElementById("rundeAnzeige").textContent = "Aktuelle Runde: " + aktuelleRunde;
+      }
+    });
+
+    // Funktion nächste Runde (mit Loop von 1–20)
+    function naechsteRunde() {
+      db.ref("/aktuellerStatus/runde").once("value").then(snapshot => {
+        if (snapshot.exists()) {
+          const aktuelleRunde = snapshot.val();
+          const naechsteRunde = (aktuelleRunde % 20) + 1; // 1 → 20 → 1
+          db.ref("/aktuellerStatus/runde").set(naechsteRunde);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
